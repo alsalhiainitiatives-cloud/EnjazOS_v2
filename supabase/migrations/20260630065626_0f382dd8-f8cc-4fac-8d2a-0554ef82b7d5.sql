@@ -1,0 +1,1 @@
+ALTER TABLE public.task_collaborators ADD COLUMN IF NOT EXISTS decline_reason TEXT;

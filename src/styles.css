@@ -1,0 +1,227 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * EnjazOS Design System — Al-Salehiya National Association
+ * Premium minimalist corporate aesthetic. Arabic-first, RTL.
+ * Palette: deep emerald-teal primary, warm gold accent, warm off-white surfaces.
+ * All colors MUST use oklch.
+ */
+
+@theme inline {
+  --font-arabic: "IBM Plex Sans Arabic", "Tajawal", system-ui, sans-serif;
+  --font-latin: "Inter", system-ui, sans-serif;
+  --font-display-ar: "Tajawal", "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --shadow-soft: 0 1px 2px 0 oklch(0.20 0.02 250 / 0.04), 0 1px 3px 0 oklch(0.20 0.02 250 / 0.06);
+  --shadow-elevated: 0 4px 12px -2px oklch(0.20 0.02 250 / 0.08), 0 2px 6px -2px oklch(0.20 0.02 250 / 0.06);
+  --shadow-floating: 0 12px 32px -8px oklch(0.20 0.02 250 / 0.12), 0 6px 16px -6px oklch(0.20 0.02 250 / 0.08);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Surfaces — warm off-white */
+  --background: oklch(0.985 0.004 90);
+  --foreground: oklch(0.20 0.02 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.20 0.02 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.20 0.02 250);
+
+  /* Primary — deep emerald-teal (هوية الجمعية) */
+  --primary: oklch(0.42 0.08 175);
+  --primary-foreground: oklch(0.985 0.004 90);
+  --primary-soft: oklch(0.95 0.02 175);
+
+  /* Secondary / muted */
+  --secondary: oklch(0.96 0.006 90);
+  --secondary-foreground: oklch(0.25 0.03 250);
+  --muted: oklch(0.96 0.006 90);
+  --muted-foreground: oklch(0.52 0.02 250);
+  --accent: oklch(0.94 0.02 175);
+  --accent-foreground: oklch(0.30 0.06 175);
+
+  /* Gold — warm heritage accent */
+  --gold: oklch(0.72 0.10 80);
+  --gold-foreground: oklch(0.20 0.02 250);
+
+  /* Semantic */
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.985 0.004 90);
+  --success: oklch(0.62 0.14 155);
+  --success-foreground: oklch(0.985 0.004 90);
+  --warning: oklch(0.78 0.14 70);
+  --warning-foreground: oklch(0.20 0.02 250);
+  --info: oklch(0.60 0.12 240);
+  --info-foreground: oklch(0.985 0.004 90);
+
+  --border: oklch(0.92 0.006 90);
+  --input: oklch(0.92 0.006 90);
+  --ring: oklch(0.42 0.08 175);
+
+  --chart-1: oklch(0.42 0.08 175);
+  --chart-2: oklch(0.72 0.10 80);
+  --chart-3: oklch(0.60 0.12 240);
+  --chart-4: oklch(0.62 0.14 155);
+  --chart-5: oklch(0.55 0.18 25);
+
+  --sidebar: oklch(0.30 0.04 185);
+  --sidebar-foreground: oklch(0.96 0.01 175);
+  --sidebar-primary: oklch(0.72 0.10 80);
+  --sidebar-primary-foreground: oklch(0.20 0.02 250);
+  --sidebar-accent: oklch(0.36 0.05 180);
+  --sidebar-accent-foreground: oklch(0.985 0.004 90);
+  --sidebar-border: oklch(0.36 0.04 180);
+  --sidebar-ring: oklch(0.72 0.10 80);
+}
+
+.dark {
+  --background: oklch(0.16 0.02 220);
+  --foreground: oklch(0.96 0.005 90);
+  --card: oklch(0.21 0.025 220);
+  --card-foreground: oklch(0.96 0.005 90);
+  --popover: oklch(0.21 0.025 220);
+  --popover-foreground: oklch(0.96 0.005 90);
+
+  --primary: oklch(0.68 0.10 175);
+  --primary-foreground: oklch(0.15 0.02 220);
+  --primary-soft: oklch(0.28 0.04 175);
+
+  --secondary: oklch(0.26 0.02 220);
+  --secondary-foreground: oklch(0.96 0.005 90);
+  --muted: oklch(0.26 0.02 220);
+  --muted-foreground: oklch(0.70 0.02 220);
+  --accent: oklch(0.30 0.04 175);
+  --accent-foreground: oklch(0.92 0.02 175);
+
+  --gold: oklch(0.78 0.11 80);
+  --gold-foreground: oklch(0.15 0.02 220);
+
+  --destructive: oklch(0.65 0.20 27);
+  --destructive-foreground: oklch(0.96 0.005 90);
+  --success: oklch(0.70 0.14 155);
+  --success-foreground: oklch(0.15 0.02 220);
+  --warning: oklch(0.80 0.14 70);
+  --warning-foreground: oklch(0.15 0.02 220);
+  --info: oklch(0.68 0.12 240);
+  --info-foreground: oklch(0.15 0.02 220);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.68 0.10 175);
+
+  --chart-1: oklch(0.68 0.10 175);
+  --chart-2: oklch(0.78 0.11 80);
+  --chart-3: oklch(0.68 0.12 240);
+  --chart-4: oklch(0.70 0.14 155);
+  --chart-5: oklch(0.65 0.20 27);
+
+  --sidebar: oklch(0.20 0.025 220);
+  --sidebar-foreground: oklch(0.96 0.005 90);
+  --sidebar-primary: oklch(0.78 0.11 80);
+  --sidebar-primary-foreground: oklch(0.15 0.02 220);
+  --sidebar-accent: oklch(0.26 0.03 220);
+  --sidebar-accent-foreground: oklch(0.96 0.005 90);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.78 0.11 80);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  html[lang="ar"], html[dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+
+  html[lang="en"], html[dir="ltr"] {
+    font-family: var(--font-latin);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.01em;
+  }
+
+  html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 {
+    font-family: var(--font-display-ar);
+    letter-spacing: 0;
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility surface-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
